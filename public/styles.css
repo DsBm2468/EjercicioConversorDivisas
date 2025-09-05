@@ -1,0 +1,79 @@
+/*!************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./node_modules/sass-loader/dist/cjs.js!./src/sass/app.scss ***!
+  \************************************************************************************************************/
+* {
+  margin: 0px;
+  padding: 0px;
+  font-weight: normal;
+  border: 0px;
+}
+
+#page {
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+}
+
+.principal, #page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.principal .header, #page .header {
+  grid-area: header;
+  width: 100%;
+  width: 100%;
+  background-color: #7a34eb;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.principal .menu, #page .menu {
+  grid-area: menu;
+  width: 100%;
+  width: 100%;
+  background-color: #fbff00;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  flex-direction: column;
+  left: -100vh;
+  top: 0px;
+  width: 80vw;
+  height: 100vh;
+  transition-property: left;
+  transition-duration: 500ms;
+  transition-timing-function: linear;
+}
+.principal .menu.open, #page .menu.open {
+  left: 0px;
+}
+.principal .menu div, #page .menu div {
+  position: relative;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0);
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.principal .menu div button.closeBtn, #page .menu div button.closeBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+.principal .footer, #page .footer {
+  grid-area: footer;
+  width: 100%;
+  width: 100%;
+  background-color: #000000;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

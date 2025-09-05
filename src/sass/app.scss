@@ -1,0 +1,84 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    font-weight: normal;
+    border: 0px;
+}
+
+@mixin contenedor($bgColor){ //ES UN METODO O FUNCIÓN PARA AGRUPAR ESTILOS Y 
+    // PARAMETRIZAR FACTORES QUE PUEDEN LLEGAR A CAMBIAR, POR EJEMPLO EN ESTE 
+    //  EL BACKGROUND-COLOR
+    width: 100%;
+    background-color: $bgColor;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#page{
+    width: 100vw;
+    height: 100vh;
+    overflow: auto;//es para que nos genere
+    // el scroll, en este caso de forma 
+    // automatica
+    @extend .principal;//forma de llamar al principal
+}
+
+.principal{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    .header{
+        grid-area: header;
+        width: 100%;
+        // background-color: #7d7d7d;
+        // CON ESTA LINEA INCLUDE YA NO ES NECESARIO LA LINEA DE background-color DE LA CLASE
+        @include contenedor($bgColor: #7a34eb);
+    }
+
+        .menu{
+        grid-area: menu;
+        width: 100%;
+        // background-color: #00b847;
+        // CON ESTA LINEA INCLUDE YA NO ES NECESARIO LA LINEA DE background-color DE LA CLASE
+        @include contenedor($bgColor: #fbff00);
+        position: fixed;
+        flex-direction: column;//esto en este caso permite que elementos como la x en el menu esté aparte
+        // de las opciones, no como viñeta como estaba antes
+        left: -100vh;
+        top: 0px;
+        width: 80vw;
+        height: 100vh;
+        transition-property: left;
+        transition-duration: 500ms;
+        transition-timing-function: linear;//misma velocidad al inicio y al final
+
+        &.open{
+            left:0px;
+        }
+
+        div{
+            position: relative;
+            @include contenedor($bgColor: rgba(255,255,255,0)); //ese es color transparente
+            height: 100%;
+
+            button.closeBtn{//este boton va a
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+        }
+    }
+    
+     .footer{
+        grid-area: footer;
+        width: 100%;
+        // background-color: #0000;
+        // CON ESTA LINEA INCLUDE YA NO ES NECESARIO LA LINEA DE background-color DE LA CLASE
+        @include contenedor($bgColor: #000000);
+        
+    }
+}
